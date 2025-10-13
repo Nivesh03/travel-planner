@@ -41,3 +41,25 @@ const geocodeAddress = createServerFn()
     const lng = data[0].lon
     return { lat, lng }
   })
+
+export const reorderItinerary = createServerFn({
+  method: 'POST',
+})
+  .inputValidator(
+    z.object({
+      newOrder: z.array(z.string()),
+    }),
+  )
+  .handler(async ({ data: { newOrder } }) => {
+    const userSession = getUserSession()
+    if (!userSession) throw new Error('Unautharized')
+
+    await prisma.$transaction(
+      newOrder.map((locationId: string, key: number) =>
+        prisma.location.update({
+          where: { id: locationId },
+          data: { order: key },
+        }),
+      ),
+    )
+  })

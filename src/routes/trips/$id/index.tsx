@@ -4,6 +4,8 @@ import { createFileRoute, Link } from '@tanstack/react-router'
 import { Calendar, MapPin, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import Map from '@/components/map'
+import SortableItinerary from '@/components/sortable-itinerary'
 export const Route = createFileRoute('/trips/$id/')({
   beforeLoad: async ({
     context: { queryClient, userSession },
@@ -116,8 +118,8 @@ function RouteComponent() {
                   </div>
                 </div>
               </div>
-              <div className="h-72 rounded-lg overflow-hidden shadow">
-                {/* <Map itineraries={trip.locations} /> */}
+              <div className="h-72 w-full rounded-lg overflow-hidden shadow">
+                <Map itineraries={trip.locations} />
               </div>
               {trip.locations.length === 0 && (
                 <div className="text-center p-4">
@@ -136,6 +138,42 @@ function RouteComponent() {
                 </p>
               </div>
             </div>
+          </TabsContent>
+          <TabsContent value="itinerary" className="space-y-6">
+            <div className="flex justify-between items-center mb-4">
+              <h2 className="text-2xl font-semibold"> Full Itinerary</h2>
+            </div>
+
+            {trip.locations.length === 0 ? (
+              <div className="text-center p-4">
+                <p>Add locations to see them on the itinerary.</p>
+                <Link to="/trips/$id/itinerary/new" params={{ id: trip.id }}>
+                  <Button>
+                    {' '}
+                    <Plus className="mr-2 h-5 w-5" /> Add Location
+                  </Button>
+                </Link>
+              </div>
+            ) : (
+              <SortableItinerary locations={trip.locations} />
+            )}
+          </TabsContent>
+
+          <TabsContent value="map" className="space-y-6">
+            <div className="h-72 rounded-lg overflow-hidden shadow">
+              <Map itineraries={trip.locations} />
+            </div>
+            {trip.locations.length === 0 && (
+              <div className="text-center p-4">
+                <p>Add locations to see them on the map.</p>
+                <Link to="/trips/$id/itinerary/new" params={{ id: trip.id }}>
+                  <Button>
+                    {' '}
+                    <Plus className="mr-2 h-5 w-5" /> Add Location
+                  </Button>
+                </Link>
+              </div>
+            )}
           </TabsContent>
         </Tabs>
       </div>
