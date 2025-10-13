@@ -11,12 +11,20 @@ import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
 import appCss from '../styles.css?url'
 
 import type { QueryClient } from '@tanstack/react-query'
+import Navbar from '@/components/navbar'
+import { authQueries } from '@/hooks/use-user'
 
 interface MyRouterContext {
   queryClient: QueryClient
 }
 
 export const Route = createRootRouteWithContext<MyRouterContext>()({
+  beforeLoad: async ({ context: { queryClient } }) => {
+    const userSession = await queryClient.ensureQueryData(
+      authQueries.getUserQuery(),
+    )
+    return { userSession }
+  },
   head: () => ({
     meta: [
       {
@@ -29,11 +37,16 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
       {
         title: 'Travel Planner',
       },
+      
     ],
     links: [
       {
         rel: 'stylesheet',
         href: appCss,
+      },
+      {
+        rel: 'icon',
+        href: '/logo.png',
       },
     ],
   }),
@@ -48,6 +61,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <Navbar />
         {children}
         <TanStackDevtools
           config={{
