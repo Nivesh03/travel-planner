@@ -1,6 +1,6 @@
-import { getUserSession } from '@/hooks/use-user'
-import { createUploadthing, UploadThingError } from 'uploadthing/server'
+import { UploadThingError, createUploadthing } from 'uploadthing/server'
 import type { FileRouter } from 'uploadthing/server'
+import { getUserSession } from '@/hooks/use-user'
 
 const f = createUploadthing()
 
@@ -12,7 +12,6 @@ export const uploadRouter = {
     },
   })
     .middleware(async ({ req }) => {
-      console.log('#------- in the server config ---------#')
       const userSession = await getUserSession(req)
       if (!userSession) throw new UploadThingError('Unauthorized')
 

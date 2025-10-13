@@ -1,7 +1,7 @@
-import { prisma } from '@/lib/db'
 import { createServerFn } from '@tanstack/react-start'
 import z from 'zod'
 import { getUserSession } from './use-user'
+import { prisma } from '@/lib/db'
 
 export const addLocation = createServerFn({ method: 'POST' })
   .inputValidator(

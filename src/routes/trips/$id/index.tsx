@@ -1,11 +1,12 @@
-import { Button } from '@/components/ui/button'
-import { tripQueries } from '@/hooks/use-trip'
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { Link, createFileRoute } from '@tanstack/react-router'
 import { Calendar, MapPin, Plus } from 'lucide-react'
 import { useState } from 'react'
+import { tripQueries } from '@/hooks/use-trip'
+import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import Map from '@/components/map'
 import SortableItinerary from '@/components/sortable-itinerary'
+
 export const Route = createFileRoute('/trips/$id/')({
   beforeLoad: async ({
     context: { queryClient, userSession },

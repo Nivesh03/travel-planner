@@ -1,7 +1,7 @@
-import { Button } from '@/components/ui/button'
-import { addLocation } from '@/hooks/use-location'
 import { createFileRoute } from '@tanstack/react-router'
 import { useTransition } from 'react'
+import { Button } from '@/components/ui/button'
+import { addLocation } from '@/hooks/use-location'
 
 export const Route = createFileRoute('/trips/$id/itinerary/new/')({
   component: RouteComponent,

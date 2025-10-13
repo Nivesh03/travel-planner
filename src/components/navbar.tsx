@@ -1,8 +1,9 @@
 import { Link, useRouter } from '@tanstack/react-router'
+import { useQueryClient } from '@tanstack/react-query'
 import IsLoggedIn from './is-logged-in'
 import IsLoggedOut from './is-logged-out'
-import { useQueryClient } from '@tanstack/react-query'
 import { signIn, signOut } from '@/lib/auth-client'
+
 export default function Navbar() {
   const queryClient = useQueryClient()
   const router = useRouter()

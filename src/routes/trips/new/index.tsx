@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { useState, useTransition } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
-import { useState, useTransition } from 'react'
 import { createTrip } from '@/hooks/use-trip'
 import { UploadButton } from '@/lib/uploadthing'
 
@@ -21,7 +21,6 @@ function RouteComponent() {
           <form
             className="space-y-6"
             action={(formData: FormData) => {
-              
               const title = formData.get('title')?.toString()
               const description = formData.get('description')?.toString()
               const startDateStr = formData.get('startDate')?.toString()
@@ -119,7 +118,10 @@ function RouteComponent() {
               </div>
             </div>
             <div>
-              <div className="block text-sm font-medium text-gray-700 mb-1"> Trip Image</div>
+              <div className="block text-sm font-medium text-gray-700 mb-1">
+                {' '}
+                Trip Image
+              </div>
 
               {imageUrl && (
                 <img
@@ -140,7 +142,7 @@ function RouteComponent() {
                 onUploadError={(error: Error) => {
                   console.error('Upload error: ', error)
                 }}
-                 className='bg-gray-500 rounded-lg'
+                className="bg-gray-500 rounded-lg"
               />
             </div>
             <Button type="submit" disabled={isPending} className="w-full">

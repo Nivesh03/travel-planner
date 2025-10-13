@@ -1,13 +1,14 @@
-import { Location } from '@prisma/client'
 import { useId, useState } from 'react'
-import { DndContext, closestCenter, DragEndEvent } from '@dnd-kit/core'
+import { DndContext, closestCenter } from '@dnd-kit/core'
 import {
-  arrayMove,
   SortableContext,
-  verticalListSortingStrategy,
+  arrayMove,
   useSortable,
+  verticalListSortingStrategy,
 } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
+import type { DragEndEvent } from '@dnd-kit/core'
+import type { Location } from '@prisma/client'
 import { reorderItinerary } from '@/hooks/use-location'
 
 function SortableItem({ item }: { item: Location }) {
@@ -37,7 +38,7 @@ function SortableItem({ item }: { item: Location }) {
 export default function SortableItinerary({
   locations,
 }: {
-  locations: Location[]
+  locations: Array<Location>
 }) {
   const id = useId()
   const [localLocation, setLocalLocation] = useState(locations)

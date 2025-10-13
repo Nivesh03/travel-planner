@@ -1,5 +1,5 @@
+import { Outlet, createFileRoute } from '@tanstack/react-router'
 import { tripQueries } from '@/hooks/use-trip'
-import { createFileRoute, Outlet } from '@tanstack/react-router'
 
 export const Route = createFileRoute('/trips')({
   beforeLoad: async ({ context: { userSession, queryClient } }) => {

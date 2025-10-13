@@ -1,9 +1,9 @@
-import { TripFormSchema } from '@/types/trip-types'
-import { prisma } from '@/lib/db'
 import { queryOptions } from '@tanstack/react-query'
 import { createServerFn } from '@tanstack/react-start'
 import z from 'zod'
 import { getUserSession } from './use-user'
+import { prisma } from '@/lib/db'
+import { TripFormSchema } from '@/types/trip-types'
 
 export const createTrip = createServerFn({
   method: 'POST',

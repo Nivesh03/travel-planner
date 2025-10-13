@@ -1,8 +1,9 @@
-import { Location } from '@prisma/client'
+import type { Location } from '@prisma/client'
 import { Map as MapGL, Marker } from 'react-map-gl/maplibre'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { useRef, useState } from 'react'
-export default function Map({ itineraries }: { itineraries: Location[] }) {
+
+export default function Map({ itineraries }: { itineraries: Array<Location> }) {
   const mapRef = useRef<any>(null)
   const center =
     itineraries.length > 0
