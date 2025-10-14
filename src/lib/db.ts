@@ -1,11 +1,4 @@
-import { PrismaClient } from '@prisma/client'
+import { PrismaClient } from '../../node_modules/.prisma/client/edge'
+import { withAccelerate } from '@prisma/extension-accelerate'
 
-declare global {
-  var __prisma: PrismaClient | undefined
-}
-
-export const prisma = globalThis.__prisma || new PrismaClient()
-
-if (process.env.NODE_ENV !== 'production') {
-  globalThis.__prisma = prisma
-}
+export const prisma = new PrismaClient().$extends(withAccelerate())

@@ -2,6 +2,7 @@ import { createServerFn } from '@tanstack/react-start'
 import z from 'zod'
 import { getUserSession } from './use-user'
 import { prisma } from '@/lib/db'
+import { env } from 'cloudflare:workers'
 
 export const addLocation = createServerFn({ method: 'POST' })
   .inputValidator(
@@ -32,7 +33,7 @@ export const addLocation = createServerFn({ method: 'POST' })
 const geocodeAddress = createServerFn()
   .inputValidator(z.object({ address: z.string() }))
   .handler(async ({ data: { address } }) => {
-    const apiKey = process.env.OPENWEATHERMAP_API_KEY
+    const apiKey = env.OPENWEATHERMAP_API_KEY
     const response = await fetch(
       `http://api.openweathermap.org/geo/1.0/direct?q=${address}&limit=1&appid=${apiKey}`,
     )
@@ -71,7 +72,7 @@ export const getCountryFromCoordinates = createServerFn()
     }),
   )
   .handler(async ({ data: { lat, lng } }) => {
-    const apiKey = process.env.OPENWEATHERMAP_API_KEY
+    const apiKey = env.OPENWEATHERMAP_API_KEY
     const response = await fetch(
       `http://api.openweathermap.org/geo/1.0/reverse?lat=${lat}&lon=${lng}&limit=1&appid=${apiKey}`,
     )
