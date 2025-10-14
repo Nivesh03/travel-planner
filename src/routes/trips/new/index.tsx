@@ -1,10 +1,11 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, useRouter } from '@tanstack/react-router'
 import { useState, useTransition } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 import { createTrip } from '@/hooks/use-trip'
 import { UploadButton } from '@/lib/uploadthing'
+import { useQueryClient } from '@tanstack/react-query'
 
 export const Route = createFileRoute('/trips/new/')({
   component: RouteComponent,
@@ -13,6 +14,8 @@ export const Route = createFileRoute('/trips/new/')({
 function RouteComponent() {
   const [isPending, startTransition] = useTransition()
   const [imageUrl, setImageUrl] = useState<string | null>(null)
+  const router = useRouter()
+  const queryClient = useQueryClient()
   return (
     <div className="max-w-lg mx-auto mt-10">
       <Card>
@@ -20,7 +23,7 @@ function RouteComponent() {
         <CardContent>
           <form
             className="space-y-6"
-            action={(formData: FormData) => {
+            action={async (formData: FormData) => {
               const title = formData.get('title')?.toString()
               const description = formData.get('description')?.toString()
               const startDateStr = formData.get('startDate')?.toString()
@@ -41,6 +44,10 @@ function RouteComponent() {
                   },
                 })
               })
+              
+              await router.invalidate()
+              await queryClient.invalidateQueries({queryKey: ["trips"]})
+              router.navigate({ to: '/trips' })
             }}
           >
             <div>

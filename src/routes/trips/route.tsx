@@ -3,8 +3,11 @@ import { tripQueries } from '@/hooks/use-trip'
 
 export const Route = createFileRoute('/trips')({
   beforeLoad: async ({ context: { userSession, queryClient } }) => {
+    if (!userSession) {
+      return { trips: [] }
+    }
     const trips = await queryClient.ensureQueryData(
-      tripQueries.getTripsQuery(userSession?.user.id || ''),
+      tripQueries.getTripsQuery(userSession.user.id),
     )
     return { trips }
   },
