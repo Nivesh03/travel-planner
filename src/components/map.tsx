@@ -1,7 +1,7 @@
-import type { Location } from '@prisma/client'
-import { Map as MapGL, Marker } from 'react-map-gl/maplibre'
-import 'maplibre-gl/dist/maplibre-gl.css'
 import { useRef, useState } from 'react'
+import { Map as MapGL, Marker } from 'react-map-gl/maplibre'
+import type { Location } from '@prisma/client'
+import 'maplibre-gl/dist/maplibre-gl.css'
 
 export default function Map({ itineraries }: { itineraries: Array<Location> }) {
   const mapRef = useRef<any>(null)
@@ -10,7 +10,7 @@ export default function Map({ itineraries }: { itineraries: Array<Location> }) {
       ? { lat: itineraries[0].lat, lng: itineraries[0].lng }
       : { lat: 0, lng: 0 }
   const [viewState, setViewState] = useState({
-    longitude: center.lng,
+  longitude: center.lng,
     latitude: center.lat,
     zoom: 7,
   })

@@ -63,3 +63,23 @@ export const reorderItinerary = createServerFn({
       ),
     )
   })
+export const getCountryFromCoordinates = createServerFn()
+  .inputValidator(
+    z.object({
+      lng: z.number(),
+      lat: z.number(),
+    }),
+  )
+  .handler(async ({ data: { lat, lng } }) => {
+    const apiKey = process.env.OPENWEATHERMAP_API_KEY
+    const response = await fetch(
+      `http://api.openweathermap.org/geo/1.0/reverse?lat=${lat}&lon=${lng}&limit=1&appid=${apiKey}`,
+    )
+
+    const data = await response.json()
+    const result = data[0]
+
+    return {
+      country: result.country || 'Unknown',
+    }
+  })

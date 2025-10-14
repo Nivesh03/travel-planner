@@ -10,8 +10,7 @@
     "lint": "eslint src",
     "format": "prettier src",
     "lint:fix": "eslint src --fix",
-    "format:write": "prettier src --write",
-    "formatAndLint": "prettier --write . && eslint --fix"
+    "format:write": "prettier src --write"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
@@ -38,6 +37,7 @@
     "prisma": "^6.16.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "react-globe.gl": "^2.36.0",
     "react-map-gl": "^8.1.0",
     "tailwind-merge": "^3.0.2",
     "tailwindcss": "^4.0.6",

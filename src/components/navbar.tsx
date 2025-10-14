@@ -40,7 +40,7 @@ export default function Navbar() {
             <Link to="/trips" className="text-slate-900 hover:text-sky-500">
               My Trips
             </Link>
-            <Link to="/" className="text-slate-900 hover:text-sky-500">
+            <Link to="/globe" className="text-slate-900 hover:text-sky-500">
               Globe
             </Link>
             <IsLoggedIn>

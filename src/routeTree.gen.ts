@@ -9,15 +9,22 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as GlobeRouteImport } from './routes/globe'
 import { Route as TripsRouteRouteImport } from './routes/trips/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as TripsIndexRouteImport } from './routes/trips/index'
 import { Route as ApiUploadthingRouteImport } from './routes/api/uploadthing'
+import { Route as ApiTripsRouteImport } from './routes/api/trips'
 import { Route as TripsNewIndexRouteImport } from './routes/trips/new/index'
 import { Route as TripsIdIndexRouteImport } from './routes/trips/$id/index'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as TripsIdItineraryNewIndexRouteImport } from './routes/trips/$id/itinerary/new/index'
 
+const GlobeRoute = GlobeRouteImport.update({
+  id: '/globe',
+  path: '/globe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TripsRouteRoute = TripsRouteRouteImport.update({
   id: '/trips',
   path: '/trips',
@@ -36,6 +43,11 @@ const TripsIndexRoute = TripsIndexRouteImport.update({
 const ApiUploadthingRoute = ApiUploadthingRouteImport.update({
   id: '/api/uploadthing',
   path: '/api/uploadthing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTripsRoute = ApiTripsRouteImport.update({
+  id: '/api/trips',
+  path: '/api/trips',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TripsNewIndexRoute = TripsNewIndexRouteImport.update({
@@ -63,6 +75,8 @@ const TripsIdItineraryNewIndexRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/trips': typeof TripsRouteRouteWithChildren
+  '/globe': typeof GlobeRoute
+  '/api/trips': typeof ApiTripsRoute
   '/api/uploadthing': typeof ApiUploadthingRoute
   '/trips/': typeof TripsIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -72,6 +86,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/globe': typeof GlobeRoute
+  '/api/trips': typeof ApiTripsRoute
   '/api/uploadthing': typeof ApiUploadthingRoute
   '/trips': typeof TripsIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -83,6 +99,8 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/trips': typeof TripsRouteRouteWithChildren
+  '/globe': typeof GlobeRoute
+  '/api/trips': typeof ApiTripsRoute
   '/api/uploadthing': typeof ApiUploadthingRoute
   '/trips/': typeof TripsIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -95,6 +113,8 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/trips'
+    | '/globe'
+    | '/api/trips'
     | '/api/uploadthing'
     | '/trips/'
     | '/api/auth/$'
@@ -104,6 +124,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/globe'
+    | '/api/trips'
     | '/api/uploadthing'
     | '/trips'
     | '/api/auth/$'
@@ -114,6 +136,8 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/trips'
+    | '/globe'
+    | '/api/trips'
     | '/api/uploadthing'
     | '/trips/'
     | '/api/auth/$'
@@ -125,12 +149,21 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   TripsRouteRoute: typeof TripsRouteRouteWithChildren
+  GlobeRoute: typeof GlobeRoute
+  ApiTripsRoute: typeof ApiTripsRoute
   ApiUploadthingRoute: typeof ApiUploadthingRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/globe': {
+      id: '/globe'
+      path: '/globe'
+      fullPath: '/globe'
+      preLoaderRoute: typeof GlobeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/trips': {
       id: '/trips'
       path: '/trips'
@@ -157,6 +190,13 @@ declare module '@tanstack/react-router' {
       path: '/api/uploadthing'
       fullPath: '/api/uploadthing'
       preLoaderRoute: typeof ApiUploadthingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/trips': {
+      id: '/api/trips'
+      path: '/api/trips'
+      fullPath: '/api/trips'
+      preLoaderRoute: typeof ApiTripsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/trips/new/': {
@@ -211,6 +251,8 @@ const TripsRouteRouteWithChildren = TripsRouteRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   TripsRouteRoute: TripsRouteRouteWithChildren,
+  GlobeRoute: GlobeRoute,
+  ApiTripsRoute: ApiTripsRoute,
   ApiUploadthingRoute: ApiUploadthingRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
 }
